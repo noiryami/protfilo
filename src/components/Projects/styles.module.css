@@ -12,20 +12,26 @@
   border-radius: 20px;
   border: 1px solid transparent;
   transition: var(--transition);
+
 }
 
 .protfolioItemImage {
   border-radius: 15px;
   overflow: hidden;
 }
+.protfolioItemImage img{
+  min-width: 250px;
+  margin: auto;
+  background-color: aliceblue;
+}
 
 .protfolioItem h3 {
-  margin: 22px 0 35px;
+  margin: 22px 0 45px;
 }
 
 .protfolioItemBtns {
   display: flex;
-  margin-bottom: 15px;
+  margin: 30px 0 20px;
   gap: 20px;
 }
 

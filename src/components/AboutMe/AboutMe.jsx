@@ -1,5 +1,5 @@
 
-import IMage from '../../assets/me-about.jpg';
+import IMage from '../../assets/pic2.png';
 import {FaAward} from 'react-icons/fa'
 import {FiUsers} from 'react-icons/fi'
 import {VscFolderLibrary} from 'react-icons/vsc'
@@ -25,22 +25,22 @@ const AboutMe = () => {
               <div className={aboutCard}>
                 <FaAward className={aboutIcon} />
                 <h5>Experience</h5>
-                <small>1+ Years Working</small>
+                <small>2+ Years Working</small>
               </div>
               <div className={aboutCard}>
                 <FiUsers className={aboutIcon} />
                 <h5>Clients</h5>
-                <small>0</small>
+                <small>10+</small>
               </div>
               <div className={aboutCard}>
                 <VscFolderLibrary className={aboutIcon} />
                 <h5>Projects</h5>
-                <small>2 Completed</small>
+                <small>10+ Completed</small>
               </div>
             </div>
 
             <p>
-              I'm a 24-year-old Front-End Developer specializing in building
+              I'm a 25-year-old Front-End Developer specializing in building
               modern, responsive web applications. Skilled in React,
               JavaScript, HTML, CSS, and Vite, I craft seamless user
               interfaces with attention to detail and performance. I'm

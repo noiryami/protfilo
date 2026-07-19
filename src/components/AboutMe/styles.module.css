@@ -16,6 +16,9 @@
     overflow: hidden;
     transition: var(--transition);
 }
+.aboutMeImage img{
+    margin: auto;
+}
 .aboutMeImage:hover{
     transform: rotate(0deg);
 }

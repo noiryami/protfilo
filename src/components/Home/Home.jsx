@@ -1,4 +1,4 @@
-import Me from '../../assets/me.png';
+import Me from '../../assets/PIC1.png';
 import CV from "../../assets/Muhammad_Kamel_CV.pdf"; 
 import HomeSocials from './HomeSocials';
 
