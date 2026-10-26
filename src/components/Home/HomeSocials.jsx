@@ -6,11 +6,25 @@ const {home_socials} = styles;
 const HomeSocials = () => {
   return (
     <div className={home_socials}>
-    <a href='https://www.linkedin.com/in/noiryami/' target='_blank' rel="noreferrer"><FaLinkedin /></a>
-    <a href='https://github.com/noiryami' target='_blank' rel='noreferrer' ><FaGithub /> </a>
-    <a href='https://dribbble.com/noiryami' target='_blank' rel="noreferrer"><SiFreelancer /></a>
-  </div>
-  )
+      <a
+        href="https://www.linkedin.com/in/noiryami/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <FaLinkedin />
+      </a>
+      <a href="https://github.com/noiryami" target="_blank" rel="noreferrer">
+        <FaGithub />{" "}
+      </a>
+      <a
+        href="https://www.freelancer.com/u/goldendragon388"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <SiFreelancer />
+      </a>
+    </div>
+  );
 }
 
 export default HomeSocials
