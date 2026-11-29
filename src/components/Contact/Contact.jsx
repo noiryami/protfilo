@@ -2,11 +2,11 @@ import { MdOutlineEmail } from "react-icons/md";
 import { RiMessengerLine } from "react-icons/ri";
 import { BsWhatsapp } from "react-icons/bs";
 import emailjs from "@emailjs/browser";
+import { useState } from "react";
 
 import styles from "./styles.module.css";
-import { useRef } from "react";
 
-const { contact, containerContact, contactOptions, contactOption } = styles;
+const { containerContact, contactOptions, contactOption } = styles;
 
 const ContactData = [
   {
@@ -15,7 +15,6 @@ const ContactData = [
     title: "Email",
     info: "mahmedkamel388@gmail.com",
     link: "https://mail.google.com/mail/?view=cm&fs=1&to=mahmedkamel388@gmail.com",
-    isEmail: true,
   },
   {
     id: 2,
@@ -34,21 +33,29 @@ const ContactData = [
 ];
 
 const Contact = () => {
-  const form = useRef();
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
-    emailjs.sendForm(
-      "service_v11sb4p",
-      "template_9tov0va",
-      form.current,
-      "KIbsXtOw371WH0BYk"
-    );
-    e.target.reset();
+    const form = e.currentTarget;
+    setStatus("sending");
+
+    try {
+      await emailjs.sendForm(
+        "service_v11sb4p",
+        "template_9tov0va",
+        form,
+        "KIbsXtOw371WH0BYk",
+      );
+      form.reset(); // clear only after a successful send
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <section className={contact} id="contact">
+    <section id="contact">
       <div className="topSection">
         <h5>Get in Touch</h5>
         <h2>Contact Me</h2>
@@ -69,15 +76,39 @@ const Contact = () => {
             ))}
           </div>
 
-          <form ref={form} onSubmit={sendEmail}>
-            <input type="text" placeholder="Full Name" name="name" />
-            <input type="email" placeholder="Your Email" name="email" />
+          <form onSubmit={sendEmail}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              aria-label="Full Name"
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              aria-label="Your Email"
+              required
+            />
             <textarea
-              rows={10}
+              rows={8}
               name="message"
               placeholder="Enter Your Message"
+              aria-label="Your Message"
+              required
             ></textarea>
-            <button className="btn btn-primary">Send Message</button>
+            <button className="btn btn-primary" disabled={status === "sending"}>
+              {status === "sending" ? "Sending..." : "Send Message"}
+            </button>
+            <p
+              role="status"
+              className={status === "error" ? styles.error : styles.success}
+            >
+              {status === "success" && "Thanks! Your message was sent."}
+              {status === "error" &&
+                "Something went wrong. Please try WhatsApp or email."}
+            </p>
           </form>
         </div>
       </div>

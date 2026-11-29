@@ -1,5 +1,5 @@
-import ecom from "../../assets/ecom.jpg"
-import prayer from "../../assets/prayer.jpg"
+import ecom from "../../assets/ecom.jpg";
+import prayer from "../../assets/prayer.jpg";
 import geeksOnCalls from "../../assets/geeks.jpg";
 import rrc from "../../assets/rrc.png";
 
@@ -14,7 +14,7 @@ const portfolioDataType = [
   {
     id: 2,
     image: prayer,
-    title: "Prayer Times website",
+    title: "Prayer Times Website",
     github: "https://github.com/noiryami/prayer",
     demo: "https://prayer-digkebiam-muhammad-kamels-projects.vercel.app/",
   },
@@ -22,16 +22,17 @@ const portfolioDataType = [
     id: 3,
     image: geeksOnCalls,
     title: "Geeks On Calls",
-    github: "https://github.com/noiryami",
-    demo: "https://geeksoncalls.ca/",
+    github: "", // empty = no GitHub button
+    demo: "https://geekson-calls.vercel.app/",
+    liveSite: "https://geeksoncalls.ca/",
   },
-
   {
     id: 4,
     image: rrc,
     title: "Rail Road Construction Canada",
-    github: "https://github.com/noiryami",
+    github: "",
     demo: "https://rrc-five.vercel.app/",
+    liveSite: "https://rrcwesterncanada.ca/",
   },
 ];
 

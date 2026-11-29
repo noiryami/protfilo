@@ -1,9 +1,9 @@
 .containerContact{
-    width: 80%;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: 30% 58%;
-    gap: 12%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .contactOptions{
@@ -11,23 +11,30 @@
     flex-direction: column;
     gap: 1.2rem;
 }
+
 .contactOption{
-    background: var(--color-bg-variant);
+    background: linear-gradient(160deg, var(--color-bg-variant), var(--color-primary-variant));
     padding: 1.2rem;
     border-radius: 1.2rem;
     text-align: center;
-    border: 1px solid transparent;
-    transition: var(--transiyon);
+    border: 1px solid var(--color-primary-variant);
+    overflow-wrap: anywhere;
+    transition: var(--transition);
 }
 
 .contactOption:hover{
-    border-color: var(--color-primary-variant);
-    background: transparent;
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
 }
 
 .contactOption svg{
     font-size: 2rem;
     margin-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+.contactOption h5{
+    color: var(--color-light);
 }
 
 .contactOption a{
@@ -39,33 +46,61 @@
 .containerContact form{
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 1.25rem;
 }
 
-.containerContact form input,.containerContact form textarea{   
+.containerContact form input,
+.containerContact form textarea{
     width: 100%;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    background: transparent;
-    border: 2px solid var(--color-primary-variant);
-    resize: none;
+    padding: 1.2rem;
+    border-radius: 0.6rem;
+    background: var(--color-bg-variant);
+    border: 2px solid transparent;
     color: var(--color-white);
+    font: inherit;
+    transition: var(--transition);
+}
+
+.containerContact form textarea{
+    resize: vertical;
+    min-height: 160px;
+}
+
+.containerContact form input:focus,
+.containerContact form textarea:focus{
+    outline: none;
+    border-color: var(--color-primary);
 }
 
 .containerContact form button{
-    font-size: 18px;
-    padding: 18px 30px;
+    font: inherit;
+    padding: 1rem 2rem;
 }
 
-@media (max-width:1024px) {
-        .containerContact{
-            grid-template-columns: 1fr ;
-            gap: 2rem;
-        }    
+.containerContact form button:disabled{
+    opacity: 0.6;
+    cursor: wait;
 }
 
-@media (max-width:600px) {
+.success{
+    color: var(--color-primary);
+}
+
+.error{
+    color: #f87171;
+}
+
+/* Tablet and mobile */
+@media (max-width: 1024px){
     .containerContact{
-        width: 90%;
-    }    
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 600px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 600px){
+    .containerContact form button{
+        max-width: 100%;
+    }
 }

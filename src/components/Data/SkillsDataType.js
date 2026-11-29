@@ -1,34 +1,110 @@
-import CSS from "../../assets/css3.svg";
-import Javascript from "../../assets/javascript.svg";
-import ReactJS from "../../assets/react.svg";
-import Tailwind from "../../assets/tailwindcss.svg";
+import {
+  SiHtml5,
+  SiCss,
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiRedux,
+  SiReactrouter,
+  SiReacthookform,
+  SiZod,
+  SiVite,
+  SiGithub,
+  SiVercel,
+} from "react-icons/si";
+import { RiRobot2Line, RiSearchEyeLine } from "react-icons/ri";
 
 const SkillsDataType = [
+  { id: 1, icon: SiHtml5, color: "#e34f26", title: "HTML5", disc: "Structure" },
+  { id: 2, icon: SiCss, color: "#42a5f5", title: "CSS3", disc: "Styling" },
   {
-    id: 1,
-    image: CSS,
-    title: "CSS",
-    disc: "User Interface",
-  },
-  {
-    id: 2,
-    image: Javascript,
+    id: 3,
+    icon: SiJavascript,
+    color: "#f7df1e",
     title: "JavaScript",
     disc: "Interaction",
   },
   {
-    id: 3,
-    image: ReactJS,
+    id: 4,
+    icon: SiTypescript,
+    color: "#4a9be8",
+    title: "TypeScript",
+    disc: "Type Safety",
+  },
+  {
+    id: 5,
+    icon: SiReact,
+    color: "#61dafb",
     title: "React",
+    disc: "UI Library",
+  },
+  {
+    id: 6,
+    icon: SiNextdotjs,
+    color: "#ffffff",
+    title: "Next.js",
     disc: "Framework",
   },
   {
-    id: 4,
-    image: Tailwind,
-    title: "TailwindCSS",
-    disc: "User Interface",
+    id: 7,
+    icon: SiTailwindcss,
+    color: "#38bdf8",
+    title: "Tailwind CSS",
+    disc: "Styling",
+  },
+  {
+    id: 8,
+    icon: SiRedux,
+    color: "#a78bfa",
+    title: "Redux Toolkit",
+    disc: "State",
+  },
+  {
+    id: 9,
+    icon: SiReactrouter,
+    color: "#f44250",
+    title: "React Router",
+    disc: "Routing",
+  },
+  {
+    id: 10,
+    icon: SiReacthookform,
+    color: "#ec5990",
+    title: "React Hook Form",
+    disc: "Forms",
+  },
+  { id: 11, icon: SiZod, color: "#60a5fa", title: "Zod", disc: "Validation" },
+  { id: 12, icon: SiVite, color: "#a855f7", title: "Vite", disc: "Build Tool" },
+  {
+    id: 13,
+    icon: SiGithub,
+    color: "#ffffff",
+    title: "Git & GitHub",
+    disc: "Version Control",
+  },
+  {
+    id: 14,
+    icon: SiVercel,
+    color: "#ffffff",
+    title: "Vercel",
+    disc: "Deployment",
+  },
+  {
+    id: 15,
+    icon: RiRobot2Line,
+    color: "#2dd4bf",
+    title: "AI Tools",
+    disc: "Productivity",
+  },
+  {
+    id: 16,
+    icon: RiSearchEyeLine,
+    color: "#fbbf24",
+    title: "SEO",
+    disc: "Optimization",
   },
 ];
-
 
 export default SkillsDataType;

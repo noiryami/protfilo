@@ -25,9 +25,8 @@
 }
 .navs a.active{
     background: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-bg);
 }
-
 .navs a:hover{
     border-radius: 12px;
     background: rgba(0,0,0, 0.3);

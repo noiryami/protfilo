@@ -1,10 +1,19 @@
-
-import IMage from '../../assets/pic2.png';
-import {FaAward} from 'react-icons/fa'
-import {FiUsers} from 'react-icons/fi'
-import {VscFolderLibrary} from 'react-icons/vsc'
-import styles from './styles.module.css';
-const {about,topSection,aboutContainer,aboutMe,aboutMeImage,aboutContent,aboutCards,aboutCard,aboutIcon } = styles;
+import IMage from "../../assets/pic2.webp";
+import { FaAward } from "react-icons/fa";
+import { FiUsers } from "react-icons/fi";
+import { VscFolderLibrary } from "react-icons/vsc";
+import styles from "./styles.module.css";
+const {
+  about,
+  topSection,
+  aboutContainer,
+  aboutMe,
+  aboutMeImage,
+  aboutContent,
+  aboutCards,
+  aboutCard,
+  aboutIcon,
+} = styles;
 
 const AboutMe = () => {
   return (
@@ -41,13 +50,13 @@ const AboutMe = () => {
 
             <p>
               I'm a 25-year-old Front-End Developer specializing in building
-              modern, responsive web applications. Skilled in React,
-              JavaScript, HTML, CSS, and Vite, I craft seamless user
-              interfaces with attention to detail and performance. I'm
-              comfortable deploying projects on platforms like Vercel, and I
-              enjoy working with both static and dynamic data. My focus is on
-              creating visually engaging, user-friendly experiences that balance
-              design and functionality.
+              modern, responsive web applications. Skilled in React, JavaScript,
+              HTML, CSS, and Vite, I craft seamless user interfaces with
+              attention to detail and performance. I'm comfortable deploying
+              projects on platforms like Vercel, and I enjoy working with both
+              static and dynamic data. My focus is on creating visually
+              engaging, user-friendly experiences that balance design and
+              functionality.
             </p>
 
             <a href="#contact" className="btn btn-primary">
@@ -58,6 +67,6 @@ const AboutMe = () => {
       </div>
     </section>
   );
-}
+};
 
-export default AboutMe
+export default AboutMe;

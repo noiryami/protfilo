@@ -7,12 +7,12 @@
     text-decoration: none;
 }
 :root{
-    --color-bg:#1f1f38;
-    --color-bg-variant:#2c2c6c;
-    --color-primary:#4db5ff;
-    --color-primary-variant:rgba(77, 181, 255,0.1);
+    --color-bg:#0b1220;
+    --color-bg-variant:#172338;
+    --color-primary:#2dd4bf;
+    --color-primary-variant:rgba(45,212,191,0.15);
     --color-white:#fff;
-    --color-light:rgba(255,255,255,0.6);
+    --color-light:rgba(255,255,255,0.7);
     --transition: all 0.4s ease;
 }
 ::-webkit-scrollbar{
