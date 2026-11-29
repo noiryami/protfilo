@@ -1,33 +1,94 @@
+:global(html){
+    scroll-behavior: smooth;
+}
+
 .navs{
-    background: rgba(0,0,0, 0.3);
-    width: max-content;
-    display: block;
-    padding: 0.7rem 1.7rem;
-    z-index: 10;
     position: fixed;
     left: 50%;
-    bottom: 2rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
+    z-index: 10;
     display: flex;
-    justify-content: space-between;
-    gap: 0.8rem;
+    gap: 0.35rem;
+    padding: 0.5rem;
     border-radius: 3rem;
+    background: rgba(11, 18, 32, 0.75);
+    border: 1px solid var(--color-primary-variant);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(15px);
-
 }
+
 .navs a{
-    background: transparent;
-    padding: 0.8rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     color: var(--color-light);
-    font-size: 1.1rem;
-    display: flex;
+    font-size: 1.2rem;
+    transition: var(--transition);
 }
+
+.navs a:hover,
+.navs a:focus-visible{
+    color: var(--color-white);
+    background: var(--color-primary-variant);
+}
+
+.navs a:focus-visible{
+    outline: 2px solid var(--color-primary);
+}
+
 .navs a.active{
     background: var(--color-primary);
     color: var(--color-bg);
 }
-.navs a:hover{
-    border-radius: 12px;
-    background: rgba(0,0,0, 0.3);
-    }       
+
+.label{
+    position: absolute;
+    bottom: calc(100% + 0.9rem);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 0.25rem 0.65rem;
+    border-radius: 0.4rem;
+    background: var(--color-white);
+    color: var(--color-bg);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+/* Labels only on devices with a mouse, or for keyboard users */
+@media (hover: hover){
+    .navs a:hover .label{
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.navs a:focus-visible .label{
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Small phones */
+@media (max-width: 380px){
+    .navs{
+        gap: 0.1rem;
+        padding: 0.35rem;
+    }
+
+    .navs a{
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    :global(html){
+        scroll-behavior: auto;
+    }
+}

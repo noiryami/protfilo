@@ -70,10 +70,26 @@
     color: var(--color-light);
 }
 
-.aboutContent p{
+.headline{
+    margin-bottom: 1rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    line-height: 1.35;
+}
+
+.bio{
     max-width: 65ch;
-    margin: 2rem 0 2.5rem;
+    margin-bottom: 1rem;
     color: var(--color-light);
+}
+
+.aboutContent .aboutCards{
+    margin: 2rem 0;
+}
+
+.actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .topSection h2{
@@ -102,8 +118,12 @@
         text-align: center;
     }
 
-    .aboutContent p{
-        margin: 1.5rem auto;
+    .bio{
+        margin-inline: auto;
+    }
+
+    .actions{
+        justify-content: center;
     }
 }
 

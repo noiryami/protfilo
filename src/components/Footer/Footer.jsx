@@ -1,54 +1,96 @@
-import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import {
+  FaFacebookF,
+  FaWhatsapp,
+  FaLinkedinIn,
+  FaGithub,
+  FaArrowUp,
+} from "react-icons/fa";
 import styles from "./styles.module.css";
 
-const { footerLogo, permalinks, footerSocials, footerCopyright } = styles;
+const {
+  footer,
+  footerInner,
+  footerLogo,
+  tagline,
+  permalinks,
+  footerSocials,
+  footerBottom,
+  toTop,
+} = styles;
+
+const links = [
+  { title: "Home", href: "#" },
+  { title: "About", href: "#about" },
+  { title: "Skills", href: "#skills" },
+  { title: "Services", href: "#services" },
+  { title: "Projects", href: "#projects" },
+  { title: "Contact", href: "#contact" },
+];
+
+const socials = [
+  {
+    title: "LinkedIn",
+    href: "https://www.linkedin.com/in/noiryami/",
+    icon: FaLinkedinIn,
+  },
+  { title: "GitHub", href: "https://github.com/noiryami", icon: FaGithub },
+  {
+    title: "Facebook",
+    href: "https://www.facebook.com/noiryami",
+    icon: FaFacebookF,
+  },
+  {
+    title: "WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=201121016866",
+    icon: FaWhatsapp,
+  },
+];
 
 const Footer = () => {
   return (
-    <footer>
-      <a href="#" className={footerLogo}>
-        Muhammad Kamel
-      </a>
-
-      <ul className={permalinks}>
-        <li>
-          <a href="#">home</a>
-        </li>
-        <li>
-          <a href="#about">About</a>
-        </li>
-        <li>
-          <a href="#skills">Skills</a>
-        </li>
-        <li>
-          <a href="#services">Services</a>
-        </li>
-        <li>
-          <a href="#projects">Projects</a>
-        </li>
-        <li>
-          <a href="#contact">Contact</a>
-        </li>
-      </ul>
-
-      <div className={footerSocials}>
-        <a href="https://www.facebook.com/noiryami" target="_blank">
-          <FaFacebookF />
+    <footer className={footer}>
+      <div className={`container ${footerInner}`}>
+        <a href="#" className={footerLogo}>
+          Muhammad Kamel
         </a>
-        <a
-          href="https://api.whatsapp.com/send?phone=201121016866"
-          target="_blank"
-        >
-          <FaWhatsapp />
-        </a>
-      </div>
-    
-      <div className={footerCopyright}>
-        <small>
-          &copy; <a href="#">Muhammad Kamel</a> All rights reseved
-        </small>
+        <p className={tagline}>Front-End Developer based in Giza, Egypt</p>
+
+        <nav aria-label="Footer">
+          <ul className={permalinks}>
+            {links.map((link) => (
+              <li key={link.title}>
+                <a href={link.href}>{link.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={footerSocials}>
+          {socials.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.title}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.title}
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
+
+        <div className={footerBottom}>
+          <small>
+            &copy; {new Date().getFullYear()} Muhammad Kamel. All rights
+            reserved.
+          </small>
+          <a href="#" className={toTop}>
+            Back to top <FaArrowUp aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

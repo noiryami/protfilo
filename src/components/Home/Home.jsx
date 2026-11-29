@@ -1,35 +1,61 @@
-import Me from '../../assets/PIC1.png';
-import CV from "../../assets/Muhammad_Kamel.pdf"; 
-import HomeSocials from './HomeSocials';
+import profileImage from "../../assets/PIC1.png";
+import CV from "../../assets/Muhammad_Kamel.pdf";
+import HomeSocials from "./HomeSocials";
 
+import styles from "./styles.module.css";
 
+const {
+  home,
+  home_container,
+  intro,
+  greeting,
+  name,
+  role,
+  summary,
+  btns,
+  tech,
+  me,
+} = styles;
 
-import styles from './styles.module.css';
+const stack = ["React", "Next.js", "TypeScript", "Tailwind CSS"];
 
-const {home, home_container,btns,me,scrollDown}  = styles;
 const Home = () => {
   return (
-    <div className={home} >
-      <div className=' container' >
-      <div className={home_container}>
-      
-        <h4>Hello I'm</h4>
-        <h1>Muhammad Kamel</h1>
-        <h4 className='text-light'> Frontend Developer</h4>
-        <div className={btns}>
-          <a href={CV} className='btn' download >Download CV</a>
-          <a href='#contact' className='btn btn-primary'>Let's Talk</a>
+    <header className={home}>
+      <div className={`container ${home_container}`}>
+        <div className={intro}>
+          <p className={greeting}>Hello, I'm</p>
+          <h1 className={name}>Muhammad Kamel</h1>
+          <h2 className={role}>Front-End Developer</h2>
+          <p className={summary}>
+            I build fast, responsive websites that look good and are easy to
+            use.
+          </p>
+
+          <div className={btns}>
+            <a href="#contact" className="btn btn-primary">
+              Let's Talk
+            </a>
+            <a href={CV} className="btn" download>
+              Download CV
+            </a>
           </div>
+
+          <ul className={tech} aria-label="Main technologies">
+            {stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <HomeSocials />
+        </div>
+
         <div className={me}>
-            <img src={Me} alt='me' />
-          </div>
-
-          <a href="#about" className={scrollDown} >Scroll Down</a>
-        <HomeSocials />
+          <img src={profileImage} alt="Muhammad Kamel" />
+        </div>
       </div>
-      </div>
-    </div>
-  )
-}
+    </header>
+  );
+};
 
-export default Home
+export default Home;

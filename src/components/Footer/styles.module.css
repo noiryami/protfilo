@@ -1,64 +1,87 @@
-footer{
-    background: var(--color-primary);
-    padding: 40px;
+.footer{
+    margin-top: 6rem;
+    padding: 3.5rem 0 7rem; /* bottom space for the floating menu */
+    border-top: 1px solid var(--color-primary-variant);
+    background: linear-gradient(180deg, var(--color-bg-variant), var(--color-bg));
     text-align: center;
-    font-size: 14px;
-    margin-top: 100px;   
 }
 
-footer a{
-    color: var(--color-bg);
+.footerInner{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .footerLogo{
-    font-size: 25px;
+    font-size: 1.6rem;
     font-weight: 700;
-    margin-bottom: 30px;
-    display: inline-block;
 }
+
+.tagline{
+    color: var(--color-light);
+    font-size: 0.9rem;
+}
+
 .permalinks{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 30px;
-    margin: 0 30px 0;
+    gap: 0.75rem 2rem;
+    margin: 2rem 0;
+}
+
+.permalinks a{
+    color: var(--color-light);
+    font-size: 0.9rem;
+}
+
+.permalinks a:hover{
+    color: var(--color-primary);
 }
 
 .footerSocials{
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 40px;
+    gap: 0.9rem;
 }
 
 .footerSocials a{
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--color-primary-variant);
     background: var(--color-bg);
-    color: var(--color-white);
-    padding: 12px;
-    border-radius: 10px;
-    display: flex;
-    border: 1px solid transparent;
-    transition: var(--transition); 
 }
+
 .footerSocials a:hover{
-    background: transparent;
-    border-color: var(--color-bg);
+    transform: translateY(-4px);
+    background: var(--color-primary);
     color: var(--color-bg);
 }
 
-.footerCopyright{
-    margin-bottom: 4rem;
-    color: var(--color-bg);
+.footerBottom{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-primary-variant);
+    color: var(--color-light);
 }
 
-.footerCopyright a{
-    color: var(--color-white);
-
+.toTop{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
 }
 
-@media (max-width:600px) {
-    .permalinks{
+@media (max-width: 600px){
+    .footerBottom{
         flex-direction: column;
-        gap: 20px;
-    }    
+    }
 }
